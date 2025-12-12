@@ -1,12 +1,13 @@
 from pydantic import BaseModel, Field, validator
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, Union
 
 class BaseChart(BaseModel):
+    name: str = Field(..., example="Roman")
     date: str = Field(..., example="1990-05-10")
     time: str = Field(..., example="14:30")
     lat: float = Field(..., example=55.7558)
     lng: float = Field(..., example=37.6173)
-    tz: Optional[float] = Field(None, example=3)  # timezone offset hours
+    tz_str: Optional[Union[str, float]] = Field(None, example="Europe/Rome")  # timezone string or offset hours
 
     @validator('date')
     def date_must_be_iso(cls, v):

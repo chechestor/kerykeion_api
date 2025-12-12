@@ -48,8 +48,16 @@ class AstroService:
 
             chart_data = self.kerykeion.chart_data_factory.ChartDataFactory.create_natal_chart_data(subject)
 
-            return chart_data
-            #return chart_data.model_dump_json()
+            # Преобразуем Pydantic модель в словарь
+            if hasattr(chart_data, 'model_dump'):
+                # Pydantic v2
+                return chart_data.model_dump()
+            elif hasattr(chart_data, 'dict'):
+                # Pydantic v1
+                return chart_data.dict()
+            else:
+                # Если это уже словарь или другой тип, возвращаем как есть
+                return chart_data
         # Mocked response
         return {
             "type": "natal",
