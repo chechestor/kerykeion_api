@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  kerykeion-service:
+    build: .
+    container_name: kerykeion-service
+    ports:
+      - "8123:8123"
+    environment:
+      - ENV=production
+    restart: unless-stopped

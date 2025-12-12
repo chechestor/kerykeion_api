@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+# optional: real kerykeion library (install if you want real calculations)
+kerykeion

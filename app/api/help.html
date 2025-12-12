@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>API Help</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; line-height: 1.6; color: #1f2933; }
+    h1 { margin-bottom: 0.2em; }
+    h2 { margin-top: 1.2em; }
+    code { background: #f3f4f6; padding: 2px 4px; border-radius: 4px; }
+    .endpoint { margin-bottom: 2em; padding-bottom: 1em; border-bottom: 1px solid #e5e7eb; }
+    .method { font-weight: bold; color: #059669; }
+    ul { margin: 0.4em 0 0.8em 1.2em; }
+    pre { background: #1f2933; color: #f9fafb; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .curl-example { margin-top: 1em; }
+    .curl-label { font-weight: bold; margin-bottom: 0.5em; color: #374151; }
+  </style>
+</head>
+<body>
+  <h1>Astrology API — Контракты</h1>
+  <p>Все ответы возвращают JSON-объект формата <code>GenericResponse</code>:</p>
+  <pre>GenericResponse { ok: boolean, payload: object|null, error: string|null }</pre>
+
+  <div class="endpoint">
+    <h2>/api/natal</h2>
+    <div class="method">POST</div>
+    <p>Рассчитать натальную карту.</p>
+    <p><strong>Тело запроса (NatalRequest):</strong></p>
+    <ul>
+      <li><code>name</code> — имя объекта</li>
+      <li><code>date</code> — дата рождения в формате <code>YYYY-MM-DD</code></li>
+      <li><code>time</code> — время в формате <code>HH:MM</code></li>
+      <li><code>lat</code>, <code>lng</code> — широта и долгота</li>
+      <li><code>tz_str</code> — идентификатор таймзоны из pytz или числовое смещение UTC в часах</li>
+      <li><code>house_system</code> — необязательный домовой метод (по умолчанию placidus)</li>
+    </ul>
+    <div class="curl-example">
+      <div class="curl-label">Пример вызова через curl:</div>
+      <pre><code>curl -X POST http://localhost:8123/api/natal \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Roman",
+    "date": "1982-11-24",
+    "time": "16:30",
+    "lat": 48.83291375839533,
+    "lng": 27.267725240808947,
+    "tz_str": -2,
+    "house_system": "placidus"
+  }'</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <h2>/api/transits</h2>
+    <div class="method">POST</div>
+    <p>Рассчитать транзиты для субъекта.</p>
+    <p><strong>Тело запроса (TransitRequest2):</strong></p>
+    <ul>
+      <li><code>subject</code> — объект с полями <code>name</code>, <code>date</code>, <code>time</code>, <code>lat</code>, <code>lng</code>, <code>tz_str</code></li>
+      <li><code>transit</code> — объект с теми же полями, описывающий момент транзита</li>
+    </ul>
+    <div class="curl-example">
+      <div class="curl-label">Пример вызова через curl:</div>
+      <pre><code>curl -X POST http://localhost:8123/api/transits \
+  -H "Content-Type: application/json" \
+  -d '{
+    "subject": {
+      "name": "Roman",
+      "date": "1982-11-24",
+      "time": "16:30",
+      "lat": 48.83291375839533,
+      "lng": 27.267725240808947,
+      "tz_str": -2
+    },
+    "transit": {
+      "name": "Recife",
+      "date": "2025-12-10",
+      "time": "00:30",
+      "lat": -8.205523436369385,
+      "lng": -34.91833181854734,
+      "tz_str": -2
+    }
+  }'</code></pre>
+    </div>
+    <div class="curl-example">
+      <div class="curl-label">Пример ответа:</div>
+      <pre><code>{
+  "ok": true,
+  "payload": {
+    "date": null,
+    "top_aspects": [
+      {
+        "p1": "Medium_Coeli",
+        "p1_owner": "Roman",
+        "p2": "Chiron",
+        "p2_owner": "Recife",
+        "aspect": "conjunction",
+        "diff": 2.1757,
+        "movement": "Separating",
+        "orbit": 2.1757,
+        "score": 13.0
+      },
+      {
+        "p1": "Moon",
+        "p1_owner": "Roman",
+        "p2": "True_North_Lunar_Node",
+        "p2_owner": "Recife",
+        "aspect": "conjunction",
+        "diff": 0.15036,
+        "movement": "Separating",
+        "orbit": 0.15036,
+        "score": 12.8
+      },
+      {
+        "p1": "Neptune",
+        "p1_owner": "Roman",
+        "p2": "Mars",
+        "p2_owner": "Recife",
+        "aspect": "conjunction",
+        "diff": 0.21854,
+        "movement": "Separating",
+        "orbit": 0.21854,
+        "score": 12.8
+      },
+      {
+        "p1": "Neptune",
+        "p1_owner": "Roman",
+        "p2": "Imum_Coeli",
+        "p2_owner": "Recife",
+        "aspect": "conjunction",
+        "diff": 3.52239,
+        "movement": "Applying",
+        "orbit": 3.52239,
+        "score": 10.0
+      },
+      {
+        "p1": "Sun",
+        "p1_owner": "Roman",
+        "p2": "Mercury",
+        "p2_owner": "Recife",
+        "aspect": "conjunction",
+        "diff": 4.38305,
+        "movement": "Applying",
+        "orbit": 4.38305,
+        "score": 8.0
+      }
+    ],
+    "lunar": {},
+    "summary": "Ключевое влияние дня: Chiron → Medium_Coeli (conjunction, орб 2.18°, движение: Separating)."
+  },
+  "error": null
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="endpoint">
+    <h2>/api/synastry</h2>
+    <div class="method">POST</div>
+    <p>Рассчитать синастрию двух карт.</p>
+    <p><strong>Тело запроса (SynastryRequest):</strong></p>
+    <ul>
+      <li><code>chart1</code> — объект с полями <code>date</code>, <code>time</code>, <code>lat</code>, <code>lng</code>, <code>tz</code></li>
+      <li><code>chart2</code> — объект с теми же полями</li>
+    </ul>
+    <div class="curl-example">
+      <div class="curl-label">Пример вызова через curl:</div>
+      <pre><code>curl -X POST http://localhost:8123/api/synastry \
+  -H "Content-Type: application/json" \
+  -d '{
+    "chart1": {
+      "date": "1990-05-10",
+      "time": "14:30",
+      "lat": 55.7558,
+      "lng": 37.6173,
+      "tz": 3
+    },
+    "chart2": {
+      "date": "1992-08-15",
+      "time": "10:00",
+      "lat": 59.9343,
+      "lng": 30.3351,
+      "tz": 3
+    }
+  }'</code></pre>
+    </div>
+  </div>
+</body>
+</html>
+
